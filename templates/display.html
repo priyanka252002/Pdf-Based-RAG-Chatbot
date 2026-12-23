@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCS PDF Chatbot</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2457a7;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 10px;
+            box-sizing: border-box;
+            font-size: 16px;
+            margin: 12px 0;
+        }
+
+        button {
+            background: #2457a7;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .answer, .error {
+            margin-top: 22px;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .answer {
+            background: #eaf5ec;
+        }
+
+        .error {
+            background: #fdecec;
+            color: #a12222;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>TCS PDF Question Answering</h1>
+        <p>Ask a question based on the TCS PDF document.</p>
+
+        <form method="POST" action="/">
+            <label for="question">Enter your question:</label>
+
+            <textarea
+                id="question"
+                name="question"
+                placeholder="Ask something about the document..."
+                required
+            >{{ question }}</textarea>
+
+            <button type="submit">Ask Question</button>
+        </form>
+
+        {% if answer %}
+        <div class="answer">
+            <h3>Answer</h3>
+            <p style="white-space: pre-wrap;">{{ answer }}</p>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
